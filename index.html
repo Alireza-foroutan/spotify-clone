@@ -6,6 +6,191 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spotify Playlist Clone</title>
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Responsive layout adjustments */
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            height: auto;
+        }
+
+        #nowPlayingBar {
+            flex-shrink: 0;
+        }
+
+        #progressBarContainer {
+            min-width: 0;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1.5rem !important;
+                align-items: center !important;
+                gap: 1.25rem;
+            }
+
+            header img {
+                width: 10rem !important;
+                height: 10rem !important;
+                margin-right: 0 !important;
+            }
+
+            header h1 {
+                font-size: clamp(2rem, 7vw, 3rem) !important;
+                margin-bottom: 0.75rem !important;
+            }
+
+            main {
+                padding: 1.5rem !important;
+            }
+
+            #nowPlayingBar {
+                padding: 1rem !important;
+            }
+
+            #nowPlayingBar > div {
+                gap: 1rem;
+            }
+
+            #nowPlayingBar > div > div:first-child {
+                width: 32% !important;
+                min-width: 0;
+            }
+
+            #nowPlayingBar > div > div:nth-child(2) {
+                width: 60% !important;
+                min-width: 0;
+            }
+
+            #nowPlayingBar > div > div:last-child {
+                display: none;
+            }
+
+            #nowPlayingImg {
+                width: 2.75rem;
+                height: 2.75rem;
+                margin-right: 0.65rem;
+                flex-shrink: 0;
+            }
+
+            #nowPlayingTitle,
+            #nowPlayingArtist {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+
+        @media (max-width: 560px) {
+            header {
+                align-items: flex-start !important;
+                padding: 1.25rem !important;
+            }
+
+            header img {
+                width: 8.5rem !important;
+                height: 8.5rem !important;
+            }
+
+            header p:last-child {
+                font-size: 0.8rem;
+            }
+
+            main {
+                padding: 1rem !important;
+            }
+
+            /* Keep the track list readable on narrow screens. */
+            table {
+                table-layout: fixed;
+            }
+
+            thead th:nth-child(3),
+            thead th:nth-child(4),
+            tbody td:nth-child(3),
+            tbody td:nth-child(4) {
+                display: none;
+            }
+
+            thead th:first-child,
+            tbody td:first-child {
+                width: 2rem;
+            }
+
+            thead th:last-child,
+            tbody td:last-child {
+                width: 3.5rem;
+            }
+
+            tbody td {
+                padding-top: 0.75rem !important;
+                padding-bottom: 0.75rem !important;
+            }
+
+            tbody td:nth-child(2) > div {
+                min-width: 0;
+            }
+
+            tbody td:nth-child(2) img {
+                width: 2.5rem;
+                height: 2.5rem;
+                margin-right: 0.65rem;
+                flex-shrink: 0;
+            }
+
+            tbody td:nth-child(2) p {
+                overflow-wrap: anywhere;
+            }
+
+            #nowPlayingBar > div {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.9rem;
+            }
+
+            #nowPlayingBar > div > div:first-child,
+            #nowPlayingBar > div > div:nth-child(2) {
+                width: 100% !important;
+            }
+
+            #nowPlayingBar > div > div:first-child {
+                justify-content: flex-start;
+            }
+
+            #nowPlayingBar > div > div:nth-child(2) {
+                gap: 0.5rem;
+            }
+
+            #nowPlayingBar > div > div:nth-child(2) > div:first-child {
+                margin-bottom: 0.25rem;
+            }
+
+            #nowPlayingBar button {
+                min-width: 2.5rem;
+                min-height: 2.5rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            header h1 {
+                font-size: 1.8rem !important;
+            }
+
+            #nowPlayingBar {
+                padding: 0.75rem !important;
+            }
+
+            #currentTime,
+            #totalTime {
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+
 </head>
 
 <body class="bg-black text-white flex flex-col h-screen">
